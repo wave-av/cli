@@ -6,6 +6,12 @@ All notable changes to this project are documented here. The format is based on
 
 ## [Unreleased]
 
+### Changed
+
+- **Voice cloning is documented as unavailable.** The API refuses every clone call with 403
+  `VOICE_CLONE_CONSENT_REQUIRED`: no voice is created. `wave voice clone` stays and
+  its help text now says so.
+
 ### Fixed
 
 - `pr-agent` lane: fork-triggered `/` commands are now refused, and the AI

@@ -6,7 +6,7 @@ import { formatOutput } from "../../lib/output/index.js";
 import { wrapCommand } from "../../lib/errors.js";
 
 export function registerVoiceCommands(program: Command): void {
-  const voice = program.command("voice").description("Voice synthesis and cloning");
+  const voice = program.command("voice").description("Voice synthesis");
 
   voice
     .command("synthesize")
@@ -46,7 +46,7 @@ export function registerVoiceCommands(program: Command): void {
 
   voice
     .command("clone")
-    .description("Clone a voice from a sample")
+    .description("Clone a voice from a sample (currently unavailable: the API returns 403)")
     .requiredOption("--name <name>", "Name for the cloned voice")
     .requiredOption(
       "--sample-urls <urls>",
