@@ -13,16 +13,16 @@ name: GA evidence (VER-001, SUPPLY-001)
 # failure — that is a property of the live surface, not of the PR's diff. Exit 2 (the producer
 # could not run) always fails the job, and on schedule/workflow_dispatch/push exit 1 fails it too.
 #
-# Emits governance/schema/ga-evidence.schema.json-shaped evidence for two criteria from the
+# Emits schema-shaped evidence for two criteria from the
 # WAVE GA gate spec (WAVE-GA-gate-spec-v1.0.0.json):
 #   VER-001    every shipped component resolves to one source revision and version
 #   SUPPLY-001 release artifacts have verifiable provenance (the only machine-checkable clause
 #              this producer verifies — see scripts/ga/check-SUPPLY-001.sh's header)
 #
 # The artifact this job uploads (ga-evidence-cli) is how the evidence reaches
-# wave-av/claude-workstation TODAY. Opening the cross-repo PR that replaces
-# governance/ga-gate/evidence/incoming/wave-av__cli.ga-evidence.json in that repo is a
-# separate, credential-gated step this workflow does not perform.
+# the internal control repo TODAY. Opening the cross-repo PR that replaces
+# this repo's evidence file there is a separate, credential-gated step
+# this workflow does not perform.
 on:
   pull_request:
   workflow_dispatch:

@@ -12,7 +12,7 @@ name: (reusable) Release — generate + attach SPDX SBOM
 # (no third-party GitHub Action, no installer script executed from the network) — and attaches
 # the SBOM to the SAME release as `<tarball-basename>.spdx.json`.
 #
-# GA criterion SUPPLY-001 (cw issue wave-av/claude-workstation#4803): every published release
+# GA criterion SUPPLY-001: every published release
 # must carry an SBOM asset. Before this workflow, @wave-av/cli releases had none.
 #
 # Two entry points:
