@@ -14,8 +14,10 @@ TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 
 # The names the real gate is configured with come from an org variable; the tests
-# pin their own so they are hermetic and do not depend on CI configuration.
-export GUARD_PRIVATE_REPOS="wave-gateway, wave-transports, agent-money"
+# pin their own so they are hermetic and do not depend on CI configuration. The
+# names (and every credential name and count in the fixtures below) are synthetic.
+# Keep them that way: the tests only need this variable and the fixture text to agree.
+export GUARD_PRIVATE_REPOS="example-private-a, example-private-b, example-private-c"
 
 PASS=0; FAIL=0
 
@@ -39,13 +41,13 @@ echo "body-policy fixtures"
 
 # --- must BLOCK ---------------------------------------------------------------
 expect 1 'private repo + credential name' \
-  'Flip is live: WAVE_VIEWPORT_LEASE_SECRET is bound on wave-gateway now.'
+  'Flip is live: EXAMPLE_LEASE_SECRET is bound on example-private-a now.'
 expect 1 'private repo + credential name, reverse order' \
-  'The MOQ_JOIN_SECRET was added; wave-transports picks it up on deploy.'
+  'The EXAMPLE_JOIN_SECRET was added; example-private-b picks it up on deploy.'
 expect 1 'private repo + secret count' \
-  'wave-gateway went from 74 secrets to 75 after this change.'
+  'example-private-a went from 12 secrets to 13 after this change.'
 expect 1 'private repo + service binding' \
-  'This adds a service binding from the worker to agent-money for settlement.'
+  'This adds a service binding from the worker to example-private-c.'
 expect 1 'operator home path' \
   'Repro: run it from /Users/someoperator/Documents/notes and it fails.'  # enforce-ignore (fixture)
 expect 1 'internal-only marker' \
@@ -75,32 +77,32 @@ expect 1 'host adjacent to the network address still blocks' \
   'The subnet router answers on 100.64.0.1 inside the fleet.'
 # Regression: `read` stops at the first newline, so a newline-separated org variable
 # once configured only the first name and passed over the unscanned rest.
-GUARD_PRIVATE_REPOS=$'wave-gateway\nwave-transports\nagent-money' \
+GUARD_PRIVATE_REPOS=$'example-private-a\nexample-private-b\nexample-private-c' \
 expect 1 'newline-separated GUARD_PRIVATE_REPOS still scans later names' \
-  'The MOQ_JOIN_SECRET was added; wave-transports picks it up on deploy.'
+  'The EXAMPLE_JOIN_SECRET was added; example-private-b picks it up on deploy.'
 # Regression: a CRLF-stored variable once glued an invisible \r to every name, so
 # the built regex matched nothing and the gate fail-opened with no diagnostic.
-GUARD_PRIVATE_REPOS=$'wave-gateway\r\nwave-transports\r\nagent-money\r' \
+GUARD_PRIVATE_REPOS=$'example-private-a\r\nexample-private-b\r\nexample-private-c\r' \
 expect 1 'CRLF-separated GUARD_PRIVATE_REPOS still scans every name' \
-  'The MOQ_JOIN_SECRET was added; wave-transports picks it up on deploy.'
+  'The EXAMPLE_JOIN_SECRET was added; example-private-b picks it up on deploy.'
 
 # --- must PASS (precision — these keep the gate deployable) -------------------
 expect 0 'bare private-repo cross-reference' \
-  'This is the companion change to wave-transports#260; merge that one first.'
+  'This is the companion change to example-private-b#260; merge that one first.'
 expect 0 'two private repos, no operational detail' \
-  'Both wave-gateway and wave-transports will need a follow-up for this.'
+  'Both example-private-a and example-private-b will need a follow-up for this.'
 expect 0 'credential NAME with no private repo nearby' \
   'The handler now reads SOME_API_TOKEN from the environment instead of a literal.'
 # Regression: a global (?i) once leaked into the SCREAMING_CASE alternative, so
 # ordinary lowercase prose like "api_key" counted as a credential NAME.
 expect 0 'lowercase api_key near a private repo is prose, not a credential NAME' \
-  'Update wave-gateway docs to read the api_key from config.'
+  'Update example-private-a docs to read the api_key from config.'
 expect 0 'public runner path is not an operator path' \
   'CI checks out to /home/runner/work/repo/repo before the scan runs.'  # enforce-ignore (fixture)
 expect 0 'talking about the control' \
   'body-policy blocks a private repo named next to a SECRET_TOKEN; that is intended.'
 expect 0 'explicit guard:allow with a reason' \
-  'Example for the docs: wave-gateway holds EXAMPLE_SECRET — guard:allow documented-example'
+  'Example for the docs: example-private-a holds EXAMPLE_SECRET — guard:allow documented-example'
 expect 0 'ordinary clean body' \
   'Bumps the draft revision and regenerates the fixtures. No behaviour change.'
 # Regression risk called out in review: the gate's own docs (and any body quoting
